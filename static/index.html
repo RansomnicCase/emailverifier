@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verifier Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>Email Verifier</h1>
+                <p class="subtitle">Validate email addresses in real-time</p>
+            </div>
+
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input 
+                        type="email" 
+                        id="emailInput" 
+                        placeholder="Enter email address..."
+                        autocomplete="off"
+                    >
+                    <button id="verifyBtn" class="verify-btn">
+                        <span class="btn-text">Verify</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="error-message" id="errorMsg"></div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <span>Verifying...</span>
+            </div>
+
+            <div class="results" id="results">
+                <div class="result-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>Verification Results</h3>
+                </div>
+
+                <div class="result-grid">
+                    <div class="result-item" id="formatCheck">
+                        <div class="result-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="result-info">
+                            <span class="result-label">Format</span>
+                            <span class="result-status">Valid</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item" id="mxCheck">
+                        <div class="result-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="result-info">
+                            <span class="result-label">MX Record</span>
+                            <span class="result-status">Found</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item" id="disposableCheck">
+                        <div class="result-icon">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <div class="result-info">
+                            <span class="result-label">Disposable</span>
+                            <span class="result-status">No</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item" id="domainCheck">
+                        <div class="result-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="result-info">
+                            <span class="result-label">Domain</span>
+                            <span class="result-status" id="domainValue">example.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overall-status" id="overallStatus">
+                    <div class="status-badge valid">
+                        <i class="fas fa-check"></i>
+                        <span>Valid Email</span>
+                    </div>
+                </div>
+
+                <div class="details" id="details">
+                    <div class="detail-row">
+                        <span class="detail-label">Checked At:</span>
+                        <span class="detail-value" id="checkedAt">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section" id="historySection">
+                <h3><i class="fas fa-history"></i> Recent Verifications</h3>
+                <div class="history-list" id="historyList"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Built with Go & Vanilla JS</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
